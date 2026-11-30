@@ -13,7 +13,7 @@ const num = (f: FormData, k: string) => Number(f.get(k));
 
 export async function saveCheckin(form: FormData) {
   const { supabase, user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
   const { error } = await supabase.from("checkins").upsert(
     {
       user_id: user.id,
@@ -33,7 +33,7 @@ export async function saveCheckin(form: FormData) {
 
 export async function setBlockStatus(form: FormData) {
   const { supabase, user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
   const id = String(form.get("id"));
   const status = form.get("status") === "skipped" ? "skipped" : "kept";
 
@@ -65,14 +65,14 @@ export async function setBlockStatus(form: FormData) {
 
 export async function planNow() {
   const { user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
   await planForUser(user.id);
   revalidatePath("/today");
 }
 
 export async function recordManagerMessage() {
   const { supabase, user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
   await supabase.from("manager_messages").insert({ user_id: user.id, skips_at_send: await countSkips(supabase, user.id) });
   revalidatePath("/today");
 }

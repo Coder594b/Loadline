@@ -36,10 +36,10 @@ function Scale({ name, label, low, high, value }: { name: string; label: string;
 
 export default async function TodayPage() {
   const { supabase, user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
 
   const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).single<Profile>();
-  if (!profile) redirect("/login");
+  if (!profile) redirect("/login?mode=signin");
   const tz = profile.timezone;
   const now = new Date();
   const today = localDay(now, tz);

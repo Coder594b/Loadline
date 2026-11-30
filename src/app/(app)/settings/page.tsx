@@ -6,9 +6,9 @@ import { TimezoneDefault } from "./timezone-default";
 
 export default async function SettingsPage() {
   const { supabase, user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
   const { data: p } = await supabase.from("profiles").select("*").eq("id", user.id).single<Profile>();
-  if (!p) redirect("/login");
+  if (!p) redirect("/login?mode=signin");
 
   return (
     <form action={saveSettings} className="card max-w-xl space-y-4">
