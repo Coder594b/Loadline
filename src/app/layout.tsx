@@ -51,7 +51,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <button className="text-muted hover:text-ink">Sign out</button>
                 </form>
               ) : (
-                <Link href="/login" className="btn">Start free</Link>
+                <div className="flex items-center gap-4">
+                  <Link href="/login?mode=signin" className="text-muted hover:text-ink">Sign in</Link>
+                  <Link href="/login" className="btn">Start free</Link>
+                </div>
               )}
             </div>
           </nav>

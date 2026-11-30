@@ -27,6 +27,7 @@ const plans = [
     pitch: "For trying it on your own calendar.",
     features: ["Daily check-in and load score", "1 focus block a day", "2 weeks of history"],
     cta: "Start free",
+    href: "/login?plan=free",
   },
   {
     name: "Pro",
@@ -35,6 +36,7 @@ const plans = [
     pitch: "For people who want their focus time protected every day.",
     features: ["Up to 4 focus blocks a day", "Breaks after long meeting runs", "Skip nudges and the manager note", "Full history"],
     cta: "Start free, upgrade later",
+    href: "/login?plan=pro",
     highlight: true,
   },
   {
@@ -44,6 +46,7 @@ const plans = [
     pitch: "For managers who want to spot overload across the team.",
     features: ["Everything in Pro for each person", "Anonymous weekly team trends", "Minimum group size, so nobody is singled out", "Opt-in alert sharing"],
     cta: "Start a team",
+    href: "/login?plan=team",
   },
 ];
 
@@ -200,7 +203,7 @@ export default function Home() {
                   <li key={f} className="flex gap-2"><Check />{f}</li>
                 ))}
               </ul>
-              <Link href="/login" className={`${p.highlight ? "btn" : "btn-quiet"} mt-6 w-full py-2.5`}>{p.cta}</Link>
+              <Link href={p.href} className={`${p.highlight ? "btn" : "btn-quiet"} mt-6 w-full py-2.5`}>{p.cta}</Link>
             </div>
           ))}
         </div>

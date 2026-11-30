@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/supabase/server";
 
 export async function saveSettings(form: FormData) {
   const { supabase, user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
   const tz = String(form.get("timezone"));
   try {
     new Intl.DateTimeFormat("en-US", { timeZone: tz });

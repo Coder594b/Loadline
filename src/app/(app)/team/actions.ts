@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/supabase/server";
 
 async function call(fn: string, args?: Record<string, unknown>) {
   const { supabase, user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
   const { error } = await supabase.rpc(fn, args);
   if (error) redirect(`/team?error=${encodeURIComponent(error.message)}`);
   revalidatePath("/team");

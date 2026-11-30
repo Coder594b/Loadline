@@ -9,7 +9,7 @@ type Shared = { display_name: string | null; overload_level: string | null; over
 export default async function TeamPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
   const { supabase, user } = await requireUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/login?mode=signin");
 
   const { data: summaries } = await supabase.rpc("team_summary");
   const team = (summaries as Summary[] | null)?.[0];
